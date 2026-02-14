@@ -3,82 +3,66 @@
 import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
 
-const services = [
+const specialties = [
     {
-        title: "Individual Therapy",
-        description: "A safe space to explore your inner world, understand your patterns, and nurture your growth.",
-        image: "/api/placeholder/800/1000",
-        colSpan: "md:col-span-5",
-        startCol: "md:col-start-1",
-        marginTop: "mt-0"
+        title: "Self-Esteem",
+        description: "Building a strong sense of self-worth is key to living a fulfilled life. Let's work together to bolster your self-esteem.",
+        image: "https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/166607b6-21a7-4e30-8c74-9c911c9f33fb/milles-studio-GU-Q4-SQFTg-unsplash.jpg?format=1000w",
     },
     {
-        title: "Couples Counseling",
-        description: "Strengthen your bond, improve communication, and deepen intimacy with your partner.",
-        image: "/api/placeholder/800/1100",
-        colSpan: "md:col-span-6",
-        startCol: "md:col-start-7",
-        marginTop: "md:mt-32"
+        title: "Relationships",
+        description: "Navigating relationships can be complex. I'm here to guide you through these complexities to help you form healthier connections.",
+        image: "https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/f53aed66-5bd9-43e0-b00b-3a3537fed68d/ori-song-LPbKfdQJS2E-unsplash.jpg?format=750w",
     },
     {
-        title: "Mindfulness Coaching",
-        description: "Practical tools to help you stay present, reduce stress, and find specific moments of calm.",
-        image: "/api/placeholder/800/900",
-        colSpan: "md:col-span-5",
-        startCol: "md:col-start-3",
-        marginTop: "md:mt-[-5rem]"
+        title: "Burnout",
+        description: "Feeling overwhelmed by your career is more common than you think. Together, we'll identify strategies to manage and prevent burnout.",
+        image: "https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/515651b9-4001-47ae-8ca1-2a6ff8f2bef0/ivana-cajina--wn1PECo5-U-unsplash.jpg?format=750w",
     },
 ];
 
 export function ServiceGrid() {
     return (
-        <section className="py-24 md:py-48 bg-background overflow-hidden relative">
-            {/* Soft decorative background element */}
-            <div className="absolute top-1/2 left-0 w-full h-[500px] bg-accent/20 -skew-y-3 z-0 pointer-events-none" />
+        <section className="py-24 lg:py-32 bg-[#F9F6F0]">
+            <Container>
+                <div className="text-center mb-16 lg:mb-24">
+                    <motion.h2
+                        className="text-4xl md:text-5xl font-sans font-medium text-[#1a2e22]"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.8 }}
+                    >
+                        My Specialties
+                    </motion.h2>
+                </div>
 
-            <Container className="relative z-10">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-y-24 md:gap-y-0 md:gap-x-12">
-                    {services.map((service, index) => (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {specialties.map((item, index) => (
                         <motion.div
-                            key={index}
-                            className={cn(
-                                "relative flex flex-col gap-6",
-                                service.colSpan,
-                                service.startCol,
-                                service.marginTop
-                            )}
-                            initial={{ opacity: 0, y: 100 }}
+                            key={item.title}
+                            className="flex flex-col border border-[#1a2e22] pt-12 px-8 pb-12 items-center text-center bg-[#F9F6F0]"
+                            initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: "-10%" }}
-                            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: index * 0.1 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.8, delay: index * 0.2 }}
                         >
-                            {/* Image Container with Soft Rounded Corners */}
-                            <div className="relative w-full aspect-[4/5] overflow-hidden rounded-2xl">
-                                <motion.div
-                                    className="absolute inset-0 bg-accent z-10"
-                                    initial={{ scaleY: 1 }}
-                                    whileInView={{ scaleY: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 1.2, ease: "circOut", delay: 0.2 }}
-                                    style={{ originY: 0 }}
-                                />
-                                <Image
-                                    src={service.image}
-                                    alt={service.title}
-                                    fill
-                                    className="object-cover transition-transform duration-[2s] hover:scale-105"
-                                />
-                            </div>
+                            <h3 className="text-2xl font-sans font-medium text-[#1a2e22] mb-6">
+                                {item.title}
+                            </h3>
+                            <p className="text-[#1a2e22] text-base leading-relaxed mb-12 flex-grow">
+                                {item.description}
+                            </p>
 
-                            {/* Content */}
-                            <div className="max-w-md">
-                                <h3 className="text-3xl md:text-4xl font-sans font-medium mb-3 text-foreground tracking-tight">{service.title}</h3>
-                                <p className="text-muted text-base md:text-lg leading-relaxed">{service.description}</p>
-                                <button className="mt-6 text-sm font-medium border-b border-muted pb-1 hover:border-foreground transition-colors text-foreground/80 hover:text-foreground">
-                                    Learn More
-                                </button>
+                            <div className="relative w-48 h-48 rounded-full overflow-hidden shrink-0 mt-auto">
+                                <Image
+                                    src={item.image}
+                                    alt={item.title}
+                                    fill
+                                    className="object-cover"
+                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                />
                             </div>
                         </motion.div>
                     ))}
