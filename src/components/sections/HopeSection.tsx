@@ -10,15 +10,27 @@ export function HopeSection() {
         <section className="bg-muted text-foreground">
             <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[85vh]">
                 {/* Left Column: Image */}
-                <div className="relative h-[60vh] lg:h-auto w-full">
+                <div className="relative h-[60vh] lg:h-auto w-full group cursor-help">
                     <Image
                         src="https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?auto=format&fit=crop&q=80"
                         alt="Balanced stones in nature"
                         fill
-                        className="object-cover"
+                        className="object-cover transition-transform duration-700 group-hover:scale-105"
                         sizes="(max-width: 768px) 100vw, 50vw"
                         priority
                     />
+
+                    {/* Symbolic Tooltip */}
+                    <div className="absolute inset-0 bg-foreground/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center">
+                        <div className="bg-background/95 backdrop-blur-md px-6 py-4 shadow-xl border border-foreground/10 transform translate-y-8 group-hover:translate-y-0 transition-transform duration-500 max-w-xs text-center">
+                            <p className="text-accent text-[10px] font-bold tracking-widest uppercase mb-1">
+                                Why this image?
+                            </p>
+                            <p className="text-foreground text-xs md:text-sm font-serif italic">
+                                "Stacking stones symbolizes the balance, stability, and patience we cultivate in our work together."
+                            </p>
+                        </div>
+                    </div>
                 </div>
 
                 {/* Right Column: Text Content */}

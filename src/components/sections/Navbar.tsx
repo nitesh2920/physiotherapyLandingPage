@@ -86,25 +86,29 @@ export function Navbar() {
             <AnimatePresence>
                 {mobileMenuOpen && (
                     <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 bg-background flex flex-col"
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -20 }}
+                        transition={{ duration: 0.3, ease: "easeInOut" }}
+                        className="fixed inset-0 z-[60] bg-[#F4F1ED] flex flex-col h-screen w-screen" // Explicit Cream Background
                     >
-                        <Container className="flex items-center justify-between py-8">
-                            <Link href="/" className="text-3xl font-sans font-medium text-foreground" onClick={() => setMobileMenuOpen(false)}>
-                                Dr. Maya Reynolds
-                            </Link>
+                        <Container className="flex items-center justify-between py-6">
+                            {/* Close Button - Top Left to match some patterns or Top Right */}
                             <button
-                                className="p-2 -mr-2 text-foreground"
+                                className="p-2 -ml-2 text-[#3E4A3D] hover:opacity-70 transition-opacity"
                                 onClick={() => setMobileMenuOpen(false)}
                                 aria-label="Close menu"
                             >
                                 <X size={32} strokeWidth={1} />
                             </button>
+
+                            <span className="text-lg font-serif font-medium text-[#3E4A3D]">
+                                Dr. Maya Reynolds
+                            </span>
+                            <div className="w-8" /> {/* Spacer for balance */}
                         </Container>
 
-                        <nav className="flex-1 flex flex-col items-center justify-center gap-10 p-8">
+                        <nav className="flex-1 flex flex-col items-center justify-center gap-8 p-8">
                             {navLinks.map((link, i) => (
                                 <motion.div
                                     key={link.label}
@@ -114,7 +118,7 @@ export function Navbar() {
                                 >
                                     <Link
                                         href={link.href}
-                                        className="text-4xl font-sans font-light text-foreground hover:text-foreground/70 transition-colors"
+                                        className="text-3xl md:text-4xl font-serif font-medium text-[#3E4A3D] hover:text-[#C28B6A] transition-colors"
                                         onClick={() => setMobileMenuOpen(false)}
                                     >
                                         {link.label}

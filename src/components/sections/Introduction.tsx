@@ -77,9 +77,8 @@ export function Introduction() {
                             />
                         </motion.div>
 
-                        {/* Overlapping Circle Image */}
                         <motion.div
-                            className="absolute -bottom-12 -right-12 lg:-bottom-20 lg:-right-24 w-[55%] aspect-square rounded-full overflow-hidden z-20 border-4 border-background"
+                            className="absolute -bottom-12 -right-12 lg:-bottom-20 lg:-right-24 w-[55%] aspect-square rounded-full overflow-hidden z-20 border-4 border-background group cursor-help"
                             initial={{ opacity: 0, x: 20, y: 50 }}
                             whileInView={{ opacity: 1, x: 0, y: 0 }}
                             viewport={{ once: true, margin: "-100px" }}
@@ -92,6 +91,18 @@ export function Introduction() {
                                 className="object-cover object-center"
                                 sizes="(max-width: 768px) 50vw, 25vw"
                             />
+
+                            {/* Tooltip Overlay */}
+                            <div className="absolute inset-0 bg-foreground/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <div className="bg-background/95 backdrop-blur-sm px-4 py-3 shadow-lg border border-foreground/10 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 text-center max-w-[150px]">
+                                    <p className="text-accent text-[8px] font-bold tracking-widest uppercase mb-1">
+                                        The Space
+                                    </p>
+                                    <p className="text-foreground text-[10px] font-serif italic leading-tight">
+                                        "Designed for safety and nervous system regulation."
+                                    </p>
+                                </div>
+                            </div>
                         </motion.div>
                     </div>
                 </div>
