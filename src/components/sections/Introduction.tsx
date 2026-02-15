@@ -10,7 +10,7 @@ export function Introduction() {
     return (
         <section className="bg-[#E5E0DA] py-24 lg:py-32 overflow-hidden">
             <Container>
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-12 lg:gap-24 items-center">
                     {/* Left Column: Text Content */}
                     <div className="max-w-xl">
                         <motion.h2

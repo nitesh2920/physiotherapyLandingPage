@@ -4,6 +4,7 @@ import { FulfillingLife } from "@/components/sections/FulfillingLife";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { HopeSection } from "@/components/sections/HopeSection";
 import { Introduction } from "@/components/sections/Introduction";
+import { FAQSection } from "@/components/sections/FAQSection";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Footer } from "@/components/sections/Footer";
 
@@ -15,6 +16,7 @@ export default function Home() {
             <FulfillingLife />
             <HopeSection />
             <Introduction />
+            <FAQSection />
             <Testimonials />
             <Footer />
         </main>
