@@ -8,8 +8,11 @@ import { cn } from "@/lib/utils";
 import Link from "next/link";
 
 const navLinks = [
-    { href: "/blog", label: "Blog" },
-    { href: "/contact", label: "Contact" },
+    { href: "#about", label: "About" },
+    { href: "#services", label: "Specialties" },
+    { href: "#office", label: "Our Office" },
+    { href: "#faq", label: "FAQ" },
+    { href: "#contact", label: "Contact" },
 ];
 
 export function Navbar() {
@@ -45,25 +48,24 @@ export function Navbar() {
                 // If scrolled and visible: add background (cream/white)
                 // If at top: transparent
                 visible ? "translate-y-0" : "-translate-y-full",
-                scrolled ? "py-4 bg-[#F9F6F0]/90 backdrop-blur-md shadow-sm" : "py-8 bg-transparent"
+                scrolled ? "py-3 bg-background/90 backdrop-blur-md shadow-sm" : "py-5 lg:py-6 bg-transparent"
             )}
             initial={{ y: -100 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
         >
             <Container className="flex items-center justify-between">
-                {/* Logo */}
-                <Link href="/" className="text-3xl md:text-3xl font-sans font-medium hover:opacity-80 transition-opacity tracking-tight text-[#1a2e22]">
-                    Lilac Template
+                <Link href="/" className="text-2xl md:text-3xl font-serif font-medium hover:opacity-80 transition-opacity tracking-tight text-foreground">
+                    Dr. Maya Reynolds
                 </Link>
 
                 {/* Desktop Nav */}
-                <nav className="hidden md:flex items-center gap-12">
+                <nav className="hidden md:flex items-center gap-8">
                     {navLinks.map((link) => (
                         <Link
                             key={link.label}
                             href={link.href}
-                            className="text-lg font-sans text-[#1a2e22]/90 hover:text-[#1a2e22] transition-colors"
+                            className="text-lg font-sans text-foreground/90 hover:text-foreground transition-colors"
                         >
                             {link.label}
                         </Link>
@@ -72,7 +74,7 @@ export function Navbar() {
 
                 {/* Mobile Toggle */}
                 <button
-                    className="md:hidden p-2 -mr-2 text-[#1a2e22]"
+                    className="md:hidden p-2 -mr-2 text-foreground"
                     onClick={() => setMobileMenuOpen(true)}
                     aria-label="Open menu"
                 >
@@ -87,14 +89,14 @@ export function Navbar() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 bg-[#F9F6F0] flex flex-col"
+                        className="fixed inset-0 z-50 bg-background flex flex-col"
                     >
                         <Container className="flex items-center justify-between py-8">
-                            <Link href="/" className="text-3xl font-sans font-medium text-[#1a2e22]" onClick={() => setMobileMenuOpen(false)}>
-                                Lilac Template
+                            <Link href="/" className="text-3xl font-sans font-medium text-foreground" onClick={() => setMobileMenuOpen(false)}>
+                                Dr. Maya Reynolds
                             </Link>
                             <button
-                                className="p-2 -mr-2 text-[#1a2e22]"
+                                className="p-2 -mr-2 text-foreground"
                                 onClick={() => setMobileMenuOpen(false)}
                                 aria-label="Close menu"
                             >
@@ -112,7 +114,7 @@ export function Navbar() {
                                 >
                                     <Link
                                         href={link.href}
-                                        className="text-4xl font-sans font-light text-[#1a2e22] hover:text-[#1a2e22]/70 transition-colors"
+                                        className="text-4xl font-sans font-light text-foreground hover:text-foreground/70 transition-colors"
                                         onClick={() => setMobileMenuOpen(false)}
                                     >
                                         {link.label}

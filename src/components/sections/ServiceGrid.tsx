@@ -6,32 +6,32 @@ import Image from "next/image";
 
 const specialties = [
     {
-        title: "Self-Esteem",
-        description: "Building a strong sense of self-worth is key to living a fulfilled life. Let's work together to bolster your self-esteem.",
-        image: "https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/166607b6-21a7-4e30-8c74-9c911c9f33fb/milles-studio-GU-Q4-SQFTg-unsplash.jpg?format=1000w",
-        objectPosition: "14% 57%",
+        title: "Anxiety & Stress",
+        description: "Quiet the constant worry and regain control. We use practical, evidence-based tools to help you lower stress and find a sense of calm in your daily life.",
+        image: "https://images.unsplash.com/photo-1474418397713-7ede21d49118?auto=format&fit=crop&q=80", // Calm Water Surface
+        objectPosition: "center",
     },
     {
-        title: "Relationships",
-        description: "Navigating relationships can be complex. I'm here to guide you through these complexities to help you form healthier connections.",
-        image: "https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/f53aed66-5bd9-43e0-b00b-3a3537fed68d/ori-song-LPbKfdQJS2E-unsplash.jpg?format=750w",
-        objectPosition: "bottom",
+        title: "Trauma & PTSD",
+        description: "Heal the past without reliving it. Using EMDR and somatic therapies, we safely process traumatic memories so you can feel grounded in the present.",
+        image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80", // Mountains/Resilience
+        objectPosition: "center",
     },
     {
-        title: "Burnout",
-        description: "Feeling overwhelmed by your career is more common than you think. Together, we'll identify strategies to manage and prevent burnout.",
-        image: "https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/515651b9-4001-47ae-8ca1-2a6ff8f2bef0/ivana-cajina--wn1PECo5-U-unsplash.jpg?format=750w",
+        title: "Burnout & Perfectionism",
+        description: "For high-achievers who feel empty despite their success. Learn to set boundaries, overcome perfectionism, and build a life that feels as good as it looks.",
+        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80", // Sunlight/Fields
         objectPosition: "center",
     },
 ];
 
 export function ServiceGrid() {
     return (
-        <section className="py-24 lg:py-32 bg-[#F9F6F0]">
+        <section id="services" className="py-24 lg:py-32 bg-background">
             <Container>
                 <div className="text-center mb-16 lg:mb-24">
                     <motion.h2
-                        className="text-4xl md:text-5xl font-sans font-medium text-[#1a2e22]"
+                        className="text-4xl md:text-5xl font-serif font-medium text-foreground"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -45,16 +45,16 @@ export function ServiceGrid() {
                     {specialties.map((item, index) => (
                         <motion.div
                             key={item.title}
-                            className="flex flex-col border border-[#1a2e22] p-5 bg-[#E5E0DA] items-start text-left min-h-[500px] overflow-hidden"
-                            initial={{ opacity: 0, y: 30 }}
+                            className="flex flex-col border border-foreground p-12 bg-background items-start text-left min-h-[500px] overflow-hidden"
+                            initial={{ opacity: 0, y: 50 }}
                             whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, margin: "-100px" }}
                             transition={{ duration: 0.8, delay: index * 0.2 }}
                         >
-                            <h3 className="text-xl font-sans font-bold text-[#1a2e22] mb-6">
+                            <h3 className="text-xl font-serif font-bold text-foreground mb-6">
                                 {item.title}
                             </h3>
-                            <p className="text-[#1a2e22] text-sm leading-relaxed mb-6 font-medium">
+                            <p className="text-foreground/80 text-sm leading-relaxed mb-6 font-medium font-sans">
                                 {item.description}
                             </p>
 

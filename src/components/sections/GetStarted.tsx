@@ -5,27 +5,27 @@ import { Container } from "@/components/ui/Container";
 
 export function GetStarted() {
     return (
-        <section className="bg-[hsla(56.79,28.57%,38.43%,1)] py-15 lg:py-40 text-white">
+        <section id="contact" className="bg-foreground py-15 lg:py-40 text-background">
             <Container>
                 <div className="max-w-3xl mx-auto text-center">
                     <motion.h2
-                        className="text-4xl md:text-5xl lg:text-6xl font-sans font-medium mb-8"
-                        initial={{ opacity: 0, y: 30 }}
+                        className="text-4xl md:text-5xl lg:text-6xl font-serif font-medium mb-8"
+                        initial={{ opacity: 0, y: 50 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.8 }}
                     >
-                        Get started today.
+                        Begin your journey.
                     </motion.h2>
 
                     <motion.p
-                        className="text-lg md:text-xl leading-relaxed mb-12 max-w-2xl mx-auto"
+                        className="text-lg md:text-xl leading-relaxed mb-12 max-w-2xl mx-auto font-sans"
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, delay: 0.2 }}
                     >
-                        Ready to take the first step towards a happier, healthier you? Contact me to book your first session. I look forward to starting this therapeutic journey with you.
+                        If you are ready to move beyond just "functioning" and start living with more ease and connection, I invite you to reach out. Let's schedule a free 15-minute consultation to see if we're a good fit.
                     </motion.p>
 
                     <motion.div
@@ -36,9 +36,9 @@ export function GetStarted() {
                     >
                         <a
                             href="#contact"
-                            className="inline-block border border-white px-8 py-4 text-sm tracking-widest uppercase hover:bg-white hover:text-[#8B8B67] transition-colors duration-300"
+                            className="inline-block bg-accent px-10 py-5 text-sm tracking-widest uppercase text-white hover:bg-accent/90 transition-colors duration-300 font-bold"
                         >
-                            Get in touch &rarr;
+                            Book a Consultation &rarr;
                         </a>
                     </motion.div>
                 </div>

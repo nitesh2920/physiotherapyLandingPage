@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
-import { Outfit, Lora } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
+
+const inter = Inter({
+    variable: "--font-inter",
+    subsets: ["latin"],
+});
 
 const outfit = Outfit({
     variable: "--font-outfit",
     subsets: ["latin"],
 });
 
-const lora = Lora({
-    variable: "--font-lora",
-    subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-    title: "Lilac Clone",
-    description: "A clone of the Lilac Squarespace template.",
+    title: "Dr. Maya Reynolds, PsyD",
+    description: "Licensed Clinical Psychologist in Santa Monica, CA.",
 };
 
 export default function RootLayout({
@@ -28,8 +28,8 @@ export default function RootLayout({
         <html lang="en">
             <body
                 className={cn(
+                    inter.variable,
                     outfit.variable,
-                    lora.variable,
                     "antialiased bg-background text-foreground min-h-screen"
                 )}
             >

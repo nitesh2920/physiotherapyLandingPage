@@ -16,12 +16,13 @@ export function Hero() {
                         <motion.div
                             className="relative w-full lg:w-[90%] aspect-[3/4] overflow-hidden rounded-t-full rounded-b-none"
                             initial={{ opacity: 0, y: 50 }}
-                            animate={{ opacity: 1, y: 0 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-100px" }}
                             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
                         >
                             <Image
-                                src="https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/08197a74-c045-4a19-a7c9-0f85c1032bc4/daiga-ellaby-M2P08N9zi2k-unsplash.jpg?format=2500w"
-                                alt="Lilac Theme Hero Image"
+                                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80"
+                                alt="Dr. Maya Reynolds Office - Santa Monica"
                                 fill
                                 className="object-cover"
                                 priority
@@ -33,27 +34,29 @@ export function Hero() {
                     {/* Right Column: Content */}
                     <div className="text-center lg:text-left order-2 lg:order-2 flex flex-col items-center justify-center lg:pl-10 pb-12 lg:pb-0">
                         <motion.h1
-                            className="text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.05] font-sans font-semibold text-foreground mb-8 tracking-tight"
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
+                            className="text-4xl md:text-6xl lg:text-[4.5rem] leading-[1.1] font-serif font-medium text-foreground mb-6 tracking-tight"
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-100px" }}
                             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
                         >
-                            Live your life <br />
-                            in full bloom
+                            Find Calm & Resilience: <br className="hidden lg:block" />
+                            Clinical Psychology in Santa Monica
                         </motion.h1>
 
                         <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 1, ease: "easeOut", delay: 0.6 }}
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-100px" }}
+                            transition={{ duration: 1, ease: "easeOut", delay: 0.4 }}
                             className="flex flex-col items-center w-full"
                         >
-                            <p className="text-lg md:text-xl font-sans text-foreground/90 mb-12 tracking-wide font-medium text-center">
-                                Therapy for Adults in Minneapolis, MN.
+                            <p className="text-lg md:text-xl font-sans text-foreground/80 mb-10 tracking-wide text-center max-w-2xl">
+                                Evidence-based relief for anxiety, trauma, and burnout. A grounded space to heal for high-achievers.
                             </p>
 
-                            <button className="cursor-pointer group relative px-10 py-4 border border-foreground bg-transparent hover:bg-foreground hover:text-background transition-all duration-500 ease-out text-xs uppercase tracking-[0.2em] flex items-center gap-3 font-medium">
-                                Connect with me
+                            <button className="cursor-pointer group relative px-8 py-3 bg-accent text-white hover:bg-accent/90 transition-all duration-300 ease-out text-xs uppercase tracking-[0.1em] flex items-center gap-3 font-medium rounded-full">
+                                Book a Free Consultation
                                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
                             </button>
                         </motion.div>

@@ -8,45 +8,51 @@ import { ArrowRight } from "lucide-react";
 
 export function Introduction() {
     return (
-        <section className="bg-[#E5E0DA] py-24 lg:py-32 overflow-hidden">
+        <section id="about" className="bg-foreground/5 py-24 lg:py-32 overflow-hidden">
             <Container>
                 <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-12 lg:gap-24 items-center">
                     {/* Left Column: Text Content */}
                     <div className="max-w-xl order-2 lg:order-1">
                         <motion.h2
-                            className="text-4xl md:text-5xl font-sans font-bold text-[#1a2e22] mb-8"
+                            className="text-3xl md:text-5xl font-serif font-medium text-foreground mb-8"
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8 }}
                         >
-                            Hi, I’m Lilac.
+                            About Dr. Maya
                         </motion.h2>
 
                         <motion.div
-                            className="text-[#1a2e22] text-lg leading-relaxed mb-10 space-y-6"
+                            className="text-foreground/80 text-lg leading-relaxed mb-10 space-y-6 font-sans"
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, delay: 0.2 }}
                         >
                             <p>
-                                I’m committed to providing a safe and supportive environment where we can explore your thoughts, feelings, and behaviors. With empathy and guidance, we'll work together to navigate the challenges life throws your way.
+                                I’m Dr. Maya Reynolds, a licensed clinical psychologist (PsyD) in Santa Monica, California. I specialize in helping adults navigate anxiety, trauma, and the pressure to be perfect.
+                            </p>
+                            <p>
+                                Many of my clients are high-achieving professionals who look successful on the outside but feel exhausted, stuck, or emotionally overwhelmed on the inside.
+                            </p>
+                            <p>
+                                My approach is warm, active, and grounded in science. I integrate <strong>Cognitive Behavioral Therapy (CBT)</strong>, <strong>EMDR</strong>, and <strong>Mindfulness</strong> to help you understand your patterns and make lasting changes.
                             </p>
                         </motion.div>
 
                         <motion.div
-                            className="flex justify-center"
+                            className="flex justify-start"
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ duration: 0.8, delay: 0.4 }}
                         >
                             <Link
-                                href="/contact"
-                                className="inline-flex items-center gap-3 px-8 py-4 border border-[#1a2e22] text-[#1a2e22] text-xs font-bold uppercase tracking-[0.2em] hover:bg-[#1a2e22] hover:text-[#E5E0DA] transition-colors duration-300"
+                                href="/about"
+                                className="inline-flex items-center gap-3 px-8 py-3 bg-transparent border border-accent text-accent text-xs font-bold uppercase tracking-[0.15em] hover:bg-accent hover:text-white transition-colors duration-300"
                             >
-                                Let's Chat
+                                More about me
                                 <ArrowRight className="w-4 h-4" />
                             </Link>
                         </motion.div>
@@ -57,31 +63,31 @@ export function Introduction() {
                         {/* Main Arch Image */}
                         <motion.div
                             className="relative w-full lg:w-[90%] lg:ml-auto aspect-[0.7] rounded-t-full overflow-hidden z-10"
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true, margin: "-100px" }}
                             transition={{ duration: 0.8 }}
                         >
                             <Image
-                                src="https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/9a77a6f2-1c50-4582-a5c1-5ec0dc2e94e8/daiga-ellaby-Ct6LBZHaOSc-unsplash.jpg?format=2500w"
-                                alt="Lilac holding flowers"
+                                src="/Dr. Maya Reynolds.png"
+                                alt="Dr. Maya Reynolds"
                                 fill
-                                className="object-cover object-[50%_35%]"
+                                className="object-cover object-top"
                                 sizes="(max-width: 768px) 100vw, 50vw"
                             />
                         </motion.div>
 
                         {/* Overlapping Circle Image */}
                         <motion.div
-                            className="absolute -bottom-12 -right-12 lg:-bottom-20 lg:-right-24 w-[55%] aspect-square rounded-full overflow-hidden z-20"
-                            initial={{ opacity: 0, x: 20, y: 20 }}
+                            className="absolute -bottom-12 -right-12 lg:-bottom-20 lg:-right-24 w-[55%] aspect-square rounded-full overflow-hidden z-20 border-4 border-background"
+                            initial={{ opacity: 0, x: 20, y: 50 }}
                             whileInView={{ opacity: 1, x: 0, y: 0 }}
-                            viewport={{ once: true }}
+                            viewport={{ once: true, margin: "-100px" }}
                             transition={{ duration: 0.8, delay: 0.3 }}
                         >
                             <Image
-                                src="https://images.squarespace-cdn.com/content/v1/65d10c6adcfabe1819ed4e07/9f889e1b-ba2b-4a6d-92e9-767dd3db67ae/lilac+template+white+lilac.jpeg?format=2500w"
-                                alt="White Lilac Details"
+                                src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80" // Office Detail
+                                alt="Therapy Office Detail"
                                 fill
                                 className="object-cover object-center"
                                 sizes="(max-width: 768px) 50vw, 25vw"

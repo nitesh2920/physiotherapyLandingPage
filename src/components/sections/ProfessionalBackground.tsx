@@ -8,22 +8,25 @@ const backgroundItems = [
     {
         title: "Education",
         content: [
-            "Euphorbia dianthus alchemilla muscari lavandula anthurium artemesia false artemesia moluccella gladiolus cirsium trollius anthurium prunus delphinium achillea."
-
+            "Doctor of Psychology (PsyD) in Clinical Psychology",
+            "Master of Arts in Clinical Psychology",
+            "Bachelor of Arts in Psychology"
         ]
     },
     {
         title: "Licensure",
         content: [
-            "Euphorbia dianthus alchemilla muscari lavandula anthurium artemesia false artemesia moluccella gladiolus cirsium trollius anthurium prunus delphinium achillea."
-
+            "Licensed Clinical Psychologist",
+            "California Board of Psychology"
         ]
     },
     {
-        title: "Certifications",
+        title: "Clinical Training",
         content: [
-            "Euphorbia dianthus alchemilla muscari lavandula anthurium artemesia false artemesia moluccella gladiolus cirsium trollius anthurium prunus delphinium achillea."
-
+            "Eye Movement Desensitization and Reprocessing (EMDR)",
+            "Cognitive Behavioral Therapy (CBT)",
+            "Mindfulness-Based Stress Reduction (MBSR)",
+            "Somatic and Body-Oriented Therapy"
         ]
     }
 ];
@@ -32,24 +35,24 @@ export function ProfessionalBackground() {
     const [openIndex, setOpenIndex] = useState<number | null>(null);
 
     return (
-        <section className="bg-[#E5E0DA] py-24 lg:py-32">
+        <section className="bg-background py-24 lg:py-32">
             <Container>
                 <div className="max-w-3xl mx-auto">
                     <motion.h2
-                        className="text-4xl md:text-5xl font-sans font-semibold text-[#1a2e22] text-center mb-16"
-                        initial={{ opacity: 0, y: 30 }}
+                        className="text-4xl md:text-5xl font-serif font-semibold text-foreground text-center mb-16"
+                        initial={{ opacity: 0, y: 50 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
+                        viewport={{ once: true, margin: "-100px" }}
                         transition={{ duration: 0.8 }}
                     >
                         My Professional Background
                     </motion.h2>
 
-                    <div className="space-y-0 border-t-2 border-[#1a2e22]">
+                    <div className="space-y-0 border-t-2 border-foreground">
                         {backgroundItems.map((item, index) => (
                             <motion.div
                                 key={index}
-                                className={`border-b border-[#1a2e22] `}
+                                className={`border-b border-foreground `}
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
@@ -57,15 +60,15 @@ export function ProfessionalBackground() {
                             >
                                 <button
                                     onClick={() => setOpenIndex(openIndex === index ? null : index)}
-                                    className="w-full py-6 cursor-pointer flex items-center justify-between text-left group px-4"
+                                    className="w-full py-6 cursor-pointer flex items-center justify-between text-left group px-4 hover:bg-foreground/5 transition-colors"
                                 >
-                                    <span className="text-xl md:text-2xl text-[#1a2e22] font-medium">
+                                    <span className="text-xl md:text-2xl text-foreground font-medium font-serif">
                                         {item.title}
                                     </span>
                                     <div className="relative w-3 h-3 shrink-0 flex items-center justify-center">
-                                        <span className="absolute w-full h-px bg-[#1a2e22]" />
+                                        <span className="absolute w-full h-px bg-accent" />
                                         <motion.span
-                                            className="absolute h-full w-px bg-[#1a2e22]"
+                                            className="absolute h-full w-px bg-accent"
                                             animate={{ rotate: openIndex === index ? 90 : 0 }}
                                             transition={{ duration: 0.3 }}
                                         />
@@ -83,7 +86,7 @@ export function ProfessionalBackground() {
                                             <div className="px-4 pb-8 pt-4">
                                                 <div className="max-w-lg mx-auto text-left">
                                                     {item.content.map((line, i) => (
-                                                        <p key={i} className="text-[#1a2e22]/80 leading-relaxed text-lg">
+                                                        <p key={i} className="text-foreground/80 leading-relaxed text-lg font-sans">
                                                             {line}
                                                         </p>
                                                     ))}
