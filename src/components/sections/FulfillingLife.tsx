@@ -12,7 +12,7 @@ export function FulfillingLife() {
             <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[80vh]">
 
                 {/* Left Column: Text Content */}
-                <div className="flex flex-col justify-between bg-[#F1EDE6] min-h-[inherit]">
+                <div className="flex flex-col order-2 lg:order-1 justify-between bg-[#F1EDE6] min-h-[inherit]">
                     <div className="flex-1 flex flex-col justify-center px-6 md:px-12 lg:pl-20 lg:pr-12 py-20 lg:pb-12">
                         <div className="max-w-xl">
                             <motion.h2
@@ -62,7 +62,7 @@ export function FulfillingLife() {
                 </div>
 
                 {/* Right Column: Image */}
-                <div className="relative h-[50vh] lg:h-auto w-full">
+                <div className="relative h-[50vh] order-1 lg:order-2 lg:h-auto w-full">
                     <motion.div
                         className="absolute inset-0 w-full h-full"
                         initial={{ opacity: 0 }}

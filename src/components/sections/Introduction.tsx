@@ -12,7 +12,7 @@ export function Introduction() {
             <Container>
                 <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-12 lg:gap-24 items-center">
                     {/* Left Column: Text Content */}
-                    <div className="max-w-xl">
+                    <div className="max-w-xl order-2 lg:order-1">
                         <motion.h2
                             className="text-4xl md:text-5xl font-sans font-bold text-[#1a2e22] mb-8"
                             initial={{ opacity: 0, y: 30 }}
@@ -53,7 +53,7 @@ export function Introduction() {
                     </div>
 
                     {/* Right Column: Images */}
-                    <div className="relative mt-12 lg:mt-0 px-4 lg:px-0">
+                    <div className="relative order-1 lg:order-2 mt-12 lg:mt-0 px-4 lg:px-0 w-[80%] md:w-[70%] lg:w-full mx-auto">
                         {/* Main Arch Image */}
                         <motion.div
                             className="relative w-full lg:w-[90%] lg:ml-auto aspect-[0.7] rounded-t-full overflow-hidden z-10"

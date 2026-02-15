@@ -50,7 +50,7 @@ export function FAQSection() {
                     {/* Right Column: FAQs */}
                     <div className="flex flex-col justify-center h-full pt-8 lg:pt-12">
                         <motion.h2
-                            className="text-6xl md:text-5xl font-sans font-bold text-[#1a2e22] mb-12"
+                            className="text-4xl md:text-6xl font-sans font-bold text-[#1a2e22] mb-12"
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
@@ -73,7 +73,7 @@ export function FAQSection() {
                                         onClick={() => setOpenIndex(openIndex === index ? null : index)}
                                         className="w-full cursor-pointer py-6 flex items-center justify-between text-left group gap-4"
                                     >
-                                        <div className="relative w-4 h-4 flex-shrink-0 flex items-center justify-center">
+                                        <div className="relative w-4 h-4 shrink-0 flex items-center justify-center">
                                             {/* Horizontal Line */}
                                             <span className="absolute w-full h-[1px] bg-[#1a2e22]/60" />
                                             {/* Vertical Line - Rotates to horizontal on open (effectively disappearing into horizontal line) */}
@@ -83,7 +83,7 @@ export function FAQSection() {
                                                 transition={{ duration: 0.3 }}
                                             />
                                         </div>
-                                        <span className="flex-1 text-5xl md:text-4xl text-[#1a2e22] font-bold">
+                                        <span className="flex-1 text-3xl md:text-4xl text-[#1a2e22] font-bold">
                                             {faq.question}
                                         </span>
                                     </button>

@@ -12,7 +12,7 @@ export function Hero() {
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
                     {/* Left Column: Arch Image */}
-                    <div className="relative order-2 lg:order-1 flex justify-center lg:justify-start">
+                    <div className="relative order-1 lg:order-1 flex justify-center lg:justify-start">
                         <motion.div
                             className="relative w-full lg:w-[90%] aspect-[3/4] overflow-hidden rounded-t-full rounded-b-none"
                             initial={{ opacity: 0, y: 50 }}
@@ -31,7 +31,7 @@ export function Hero() {
                     </div>
 
                     {/* Right Column: Content */}
-                    <div className="text-center lg:text-left order-1 lg:order-2 flex flex-col items-center justify-center lg:pl-10 pb-12 lg:pb-0">
+                    <div className="text-center lg:text-left order-2 lg:order-2 flex flex-col items-center justify-center lg:pl-10 pb-12 lg:pb-0">
                         <motion.h1
                             className="text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.05] font-sans font-semibold text-foreground mb-8 tracking-tight"
                             initial={{ opacity: 0, y: 30 }}

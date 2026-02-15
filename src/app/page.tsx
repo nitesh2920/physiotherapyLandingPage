@@ -5,7 +5,8 @@ import { ServiceGrid } from "@/components/sections/ServiceGrid";
 import { HopeSection } from "@/components/sections/HopeSection";
 import { Introduction } from "@/components/sections/Introduction";
 import { FAQSection } from "@/components/sections/FAQSection";
-import { Testimonials } from "@/components/sections/Testimonials";
+import { ProfessionalBackground } from "@/components/sections/ProfessionalBackground";
+import { GetStarted } from "@/components/sections/GetStarted";
 import { Footer } from "@/components/sections/Footer";
 
 export default function Home() {
@@ -14,10 +15,13 @@ export default function Home() {
             <Navbar />
             <Hero />
             <FulfillingLife />
+            <ServiceGrid />
             <HopeSection />
             <Introduction />
             <FAQSection />
-            <Testimonials />
+            <ProfessionalBackground />
+            <GetStarted />
+            
             <Footer />
         </main>
     );
