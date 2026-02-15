@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-outfit);
   --font-serif: var(--font-lora);
 
   --color-background: var(--background);
@@ -21,7 +21,7 @@
   --accent: #E8E4D9;
   /* Slightly darker cream for accents */
 
-  --font-inter: "Inter", sans-serif;
+  --font-outfit: "gopher","Outfit", sans-serif;
   --font-lora: "Lora", serif;
 }
 

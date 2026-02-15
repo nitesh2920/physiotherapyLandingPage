@@ -2,6 +2,8 @@ import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
 import { FulfillingLife } from "@/components/sections/FulfillingLife";
 import { ServiceGrid } from "@/components/sections/ServiceGrid";
+import { HopeSection } from "@/components/sections/HopeSection";
+import { Introduction } from "@/components/sections/Introduction";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Footer } from "@/components/sections/Footer";
 
@@ -11,7 +13,8 @@ export default function Home() {
             <Navbar />
             <Hero />
             <FulfillingLife />
-            <ServiceGrid />
+            <HopeSection />
+            <Introduction />
             <Testimonials />
             <Footer />
         </main>

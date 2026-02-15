@@ -1,24 +1,18 @@
 import { cn } from "@/lib/utils";
+import React from "react";
 
 interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
-    as?: React.ElementType;
+    children: React.ReactNode;
+    className?: string;
 }
 
-export function Container({
-    as: Component = "div",
-    className,
-    children,
-    ...props
-}: ContainerProps) {
+export function Container({ children, className, ...props }: ContainerProps) {
     return (
-        <Component
-            className={cn(
-                "mx-auto w-full max-w-[1440px] px-6 md:px-12 lg:px-20",
-                className
-            )}
+        <div
+            className={cn("mx-auto w-full max-w-[1400px] px-6 md:px-12", className)}
             {...props}
         >
             {children}
-        </Component>
+        </div>
     );
 }

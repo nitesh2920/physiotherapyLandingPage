@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Inter, Lora } from "next/font/google";
+import { Outfit, Lora } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 
-const inter = Inter({
-    variable: "--font-inter",
+const outfit = Outfit({
+    variable: "--font-outfit",
     subsets: ["latin"],
 });
 
@@ -28,7 +28,7 @@ export default function RootLayout({
         <html lang="en">
             <body
                 className={cn(
-                    inter.variable,
+                    outfit.variable,
                     lora.variable,
                     "antialiased bg-background text-foreground min-h-screen"
                 )}
